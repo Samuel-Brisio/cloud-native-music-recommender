@@ -1,0 +1,65 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-server-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-server
+  template:
+    metadata:
+      labels:
+        app: flask-server
+    spec:
+      volumes:
+      - name: task-pv-storage
+        persistentVolumeClaim:
+            claimName: project2-pv2-samueljesus
+      containers:
+      - name: flask-server
+        image: samuelbrisio/flask_server:0.2
+        imagePullPolicy: Always
+        command: ["sh", "-c", "flask run --host=0.0.0.0 --port=50027"]
+        # command: ["sh", "-c", "tail -f /dev/null"]
+        ports:
+        - containerPort: 50027
+        volumeMounts:
+        - name: task-pv-storage
+          mountPath: /data   # <== inside the container
+        env:
+        - name: MODEL_PATH
+          value: "/data/model/model.pkl"
+# ---
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: recommendation-deployment
+# spec:
+#   replicas: 1
+#   selector:
+#     matchLabels:
+#       app: recommendation-system
+#   template:
+#     metadata:
+#       labels:
+#         app: recommendation-system
+#     spec:
+#       volumes:
+#       - name: task-pv-storage
+#         persistentVolumeClaim:
+#             claimName: project2-pv2-samueljesus
+#       containers:
+#       - name: recommendation-system
+#         image: samuelbrisio/recomendation_system:0.1
+#         imagePullPolicy: Always
+#         command: ["sh", "-c", "python app.py && tail -f /dev/null"]
+#         volumeMounts:
+#           - name: task-pv-storage
+#             mountPath: /data   # <== inside the container
+#         env:
+#         - name: DATASET_PATH
+#           value: "/data/2023_spotify_ds1.csv"
+#         - name: MODEL_PATH
+#           value: "/data/model/model.pkl"

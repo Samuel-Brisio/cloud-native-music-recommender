@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: recommendation-job
+spec:
+  template:
+    metadata:
+      labels:
+        app: recommendation-system
+    spec:
+      containers:
+      - name: recommendation-system
+        image: samuelbrisio/recomendation_system:0.1
+        imagePullPolicy: Always
+        command: ["sh", "-c", "python app.py --min_support 0.05 --min_confidence 0.2"]
+        env:
+        - name: DATASET_PATH
+          value: "/data/2023_spotify_ds1.csv"
+        - name: MODEL_PATH
+          value: "/data/model/model.pkl"
+        volumeMounts:
+        - name: task-pv-storage
+          mountPath: /data   # inside the container
+      volumes:
+      - name: task-pv-storage
+        persistentVolumeClaim:
+          claimName: project2-pv2-samueljesus
+      restartPolicy: Never
+  backoffLimit: 3
