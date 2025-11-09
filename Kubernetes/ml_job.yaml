@@ -16,7 +16,7 @@ spec:
         command: ["sh", "-c", "python app.py --min_support 0.05 --min_confidence 0.2"]
         env:
         - name: DATASET_PATH
-          value: "/data/2023_spotify_ds2.csv"
+          value: "/data/2023_spotify_ds1.csv"
         - name: MODEL_PATH
           value: "/data/model/model.pkl"
         volumeMounts:
