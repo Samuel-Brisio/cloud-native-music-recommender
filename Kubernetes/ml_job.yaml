@@ -3,6 +3,7 @@ kind: Job
 metadata:
   name: recommendation-job
 spec:
+  ttlSecondsAfterFinished: 20   # <== Auto-cleanup after 20 seconds
   template:
     metadata:
       labels:

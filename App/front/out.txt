@@ -1,0 +1,16 @@
+  115  wget --server-response http://localhost:50027
+  117  wget --server-response http://localhost:50027
+  120  wget --server-response http://localhost:50027
+  123  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommender
+  124  wget --server-response http://localhost:50027
+  125  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommender
+  126  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:50027/api/recommender
+  127  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:50027/api/recommender
+  128  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:50027/api/recommend
+  270  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommender
+  271  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommend
+  282  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommend
+  291  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommend
+  374  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:30502/api/recommend
+  376  wget --server-response    --output-document response.out    --header='Content-Type: application/json'    --post-data '{"songs": ["Yesterday", "Bohemian Rhapsody"]}'    http://localhost:50027/api/recommend
+  377  history | grep wget > out.txt

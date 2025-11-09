@@ -1,0 +1,240 @@
+metadata:
+  creationTimestamp: "2025-11-04T21:39:13Z"
+  generation: 79
+  managedFields:
+  - apiVersion: argoproj.io/v1alpha1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        .: {}
+        f:destination:
+          .: {}
+          f:namespace: {}
+          f:server: {}
+        f:project: {}
+        f:source:
+          .: {}
+          f:path: {}
+          f:repoURL: {}
+        f:syncPolicy:
+          .: {}
+          f:automated:
+            .: {}
+            f:allowEmpty: {}
+            f:prune: {}
+      f:status:
+        .: {}
+        f:health: {}
+        f:sourceHydrator: {}
+        f:summary: {}
+        f:sync:
+          .: {}
+          f:comparedTo:
+            .: {}
+            f:destination: {}
+            f:source: {}
+    manager: argocd-server
+    operation: Update
+    time: "2025-11-04T21:57:09Z"
+  - apiVersion: argoproj.io/v1alpha1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:controllerNamespace: {}
+        f:health:
+          f:lastTransitionTime: {}
+          f:status: {}
+        f:history: {}
+        f:operationState:
+          .: {}
+          f:finishedAt: {}
+          f:message: {}
+          f:operation:
+            .: {}
+            f:initiatedBy:
+              .: {}
+              f:username: {}
+            f:retry: {}
+            f:sync:
+              .: {}
+              f:revision: {}
+              f:syncStrategy:
+                .: {}
+                f:hook: {}
+          f:phase: {}
+          f:startedAt: {}
+          f:syncResult:
+            .: {}
+            f:resources: {}
+            f:revision: {}
+            f:source:
+              .: {}
+              f:path: {}
+              f:repoURL: {}
+        f:reconciledAt: {}
+        f:resourceHealthSource: {}
+        f:resources: {}
+        f:sourceType: {}
+        f:summary:
+          f:images: {}
+        f:sync:
+          f:comparedTo:
+            f:destination:
+              f:namespace: {}
+              f:server: {}
+            f:source:
+              f:path: {}
+              f:repoURL: {}
+          f:revision: {}
+          f:status: {}
+    manager: argocd-application-controller
+    operation: Update
+    time: "2025-11-04T22:14:30Z"
+  name: guestbook
+  namespace: argocd
+  resourceVersion: "14221353"
+  uid: e9257015-c3e4-4205-8d67-787d95312dc2
+spec:
+  destination:
+    namespace: samueljesus
+    server: https://kubernetes.default.svc
+  project: samueljesus-project
+  source:
+    path: ./Kubernetes
+    repoURL: https://github.com/Samuel-Brisio/Cloud_Assingment_2
+  syncPolicy:
+    automated:
+      allowEmpty: true
+      prune: true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2025-11-04T22:01:56Z"
+    status: Missing
+  history:
+  - deployStartedAt: "2025-11-04T21:39:13Z"
+    deployedAt: "2025-11-04T21:39:14Z"
+    id: 0
+    initiatedBy:
+      automated: true
+    revision: d21c9eb2ede9502c64f66f8b4f71f269ad666ce2
+    source:
+      path: ./Kubernetes
+      repoURL: https://github.com/Samuel-Brisio/Cloud_Assingment_2
+  - deployStartedAt: "2025-11-04T21:57:08Z"
+    deployedAt: "2025-11-04T21:57:08Z"
+    id: 1
+    initiatedBy:
+      username: samueljesus
+    revision: 318a9937ecb6f91a6ff387840d5821c8680fef0e
+    source:
+      path: ./Kubernetes
+      repoURL: https://github.com/Samuel-Brisio/Cloud_Assingment_2
+  operationState:
+    finishedAt: "2025-11-04T21:57:08Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        username: samueljesus
+      retry: {}
+      sync:
+        revision: 318a9937ecb6f91a6ff387840d5821c8680fef0e
+        syncStrategy:
+          hook: {}
+    phase: Succeeded
+    startedAt: "2025-11-04T21:57:08Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: PersistentVolumeClaim
+        message: persistentvolumeclaim/project2-pv2-samueljesus unchanged
+        name: project2-pv2-samueljesus
+        namespace: samueljesus
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/flask-server-service unchanged
+        name: flask-server-service
+        namespace: samueljesus
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - samuelbrisio/flask_server:0.2
+        kind: Deployment
+        message: deployment.apps/flask-server-deployment unchanged
+        name: flask-server-deployment
+        namespace: samueljesus
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: batch
+        hookPhase: Running
+        images:
+        - samuelbrisio/recomendation_system:0.1
+        kind: Job
+        message: job.batch/recommendation-job created
+        name: recommendation-job
+        namespace: samueljesus
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: 318a9937ecb6f91a6ff387840d5821c8680fef0e
+      source:
+        path: ./Kubernetes
+        repoURL: https://github.com/Samuel-Brisio/Cloud_Assingment_2
+  reconciledAt: "2025-11-04T22:14:29Z"
+  resourceHealthSource: appTree
+  resources:
+  - health:
+      status: Healthy
+    kind: PersistentVolumeClaim
+    name: project2-pv2-samueljesus
+    namespace: samueljesus
+    status: Synced
+    version: v1
+  - health:
+      status: Healthy
+    kind: Service
+    name: flask-server-service
+    namespace: samueljesus
+    status: Synced
+    version: v1
+  - group: apps
+    health:
+      status: Healthy
+    kind: Deployment
+    name: flask-server-deployment
+    namespace: samueljesus
+    status: Synced
+    version: v1
+  - group: batch
+    health:
+      message: Resource has not been created
+      status: Missing
+    kind: Job
+    name: recommendation-job
+    namespace: samueljesus
+    status: OutOfSync
+    version: v1
+  sourceHydrator: {}
+  sourceType: Directory
+  summary:
+    images:
+    - samuelbrisio/flask_server:0.2
+  sync:
+    comparedTo:
+      destination:
+        namespace: samueljesus
+        server: https://kubernetes.default.svc
+      source:
+        path: ./Kubernetes
+        repoURL: https://github.com/Samuel-Brisio/Cloud_Assingment_2
+    revision: 318a9937ecb6f91a6ff387840d5821c8680fef0e
+    status: OutOfSync
